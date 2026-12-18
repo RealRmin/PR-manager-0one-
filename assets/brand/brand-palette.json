@@ -1,0 +1,178 @@
+{
+  "reference": "https://0onehub.ir/",
+  "websiteInspected": false,
+  "officialSource": "assets/brand/zero-one-logo.svg",
+  "gradients": [
+    {
+      "name": "brand",
+      "stops": [
+        "#2c00fe",
+        "#7e00e2"
+      ],
+      "source": "لوگوی رسمی",
+      "official": true
+    }
+  ],
+  "colors": [
+    {
+      "token": "--brand-blue",
+      "hex": "#2c00fe",
+      "rgb": "rgb(44, 0, 254)",
+      "role": "ابتدای گرادیان برند (بالای لوگو)",
+      "source": "نمونه‌برداری پیکسلی از 0one Logo.svg",
+      "official": true
+    },
+    {
+      "token": "--brand-primary",
+      "hex": "#5e05ee",
+      "rgb": "rgb(94, 5, 238)",
+      "role": "رنگ اصلی (میانه لوگو)",
+      "source": "نمونه‌برداری پیکسلی از 0one Logo.svg",
+      "official": true
+    },
+    {
+      "token": "--brand-purple",
+      "hex": "#7e00e2",
+      "rgb": "rgb(126, 0, 226)",
+      "role": "انتهای گرادیان برند (پایین لوگو)",
+      "source": "نمونه‌برداری پیکسلی از 0one Logo.svg",
+      "official": true
+    },
+    {
+      "token": "--brand-accent",
+      "hex": "#a78bfa",
+      "rgb": "rgb(167, 139, 250)",
+      "role": "متن و آیکون تأکیدی روی تیره",
+      "source": "پیشنهاد کارفرما (Light Purple)",
+      "official": false
+    },
+    {
+      "token": "--brand-glow",
+      "hex": "#8b5cf6",
+      "rgb": "rgb(139, 92, 246)",
+      "role": "نور و درخشش",
+      "source": "پیشنهاد کارفرما (Primary Purple)",
+      "official": false
+    },
+    {
+      "token": "--brand-deep",
+      "hex": "#6d28d9",
+      "rgb": "rgb(109, 40, 217)",
+      "role": "بنفش عمیق",
+      "source": "پیشنهاد کارفرما (Deep Purple)",
+      "official": false
+    },
+    {
+      "token": "--background-main",
+      "hex": "#080b14",
+      "rgb": "rgb(8, 11, 20)",
+      "role": "پس‌زمینه اصلی",
+      "source": "پیشنهاد کارفرما",
+      "official": false
+    },
+    {
+      "token": "--background-secondary",
+      "hex": "#0a0e1a",
+      "rgb": "rgb(10, 14, 26)",
+      "role": "پس‌زمینه نوارها",
+      "source": "انتخاب توسعه‌دهنده",
+      "official": false
+    },
+    {
+      "token": "--surface-primary",
+      "hex": "#0d1220",
+      "rgb": "rgb(13, 18, 32)",
+      "role": "کارت",
+      "source": "پیشنهاد کارفرما",
+      "official": false
+    },
+    {
+      "token": "--surface-secondary",
+      "hex": "#141b2d",
+      "rgb": "rgb(20, 27, 45)",
+      "role": "سطح برجسته",
+      "source": "پیشنهاد کارفرما",
+      "official": false
+    },
+    {
+      "token": "--surface-tertiary",
+      "hex": "#1c2540",
+      "rgb": "rgb(28, 37, 64)",
+      "role": "هاور سطح",
+      "source": "انتخاب توسعه‌دهنده",
+      "official": false
+    },
+    {
+      "token": "--text-primary",
+      "hex": "#f8fafc",
+      "rgb": "rgb(248, 250, 252)",
+      "role": "متن اصلی",
+      "source": "پیشنهاد کارفرما",
+      "official": false
+    },
+    {
+      "token": "--text-secondary",
+      "hex": "#cbd5e1",
+      "rgb": "rgb(203, 213, 225)",
+      "role": "متن ثانویه",
+      "source": "پیشنهاد کارفرما",
+      "official": false
+    },
+    {
+      "token": "--text-muted",
+      "hex": "#94a3b8",
+      "rgb": "rgb(148, 163, 184)",
+      "role": "متن کم‌رنگ",
+      "source": "انتخاب توسعه‌دهنده",
+      "official": false
+    },
+    {
+      "token": "--text-on-primary",
+      "hex": "#ffffff",
+      "rgb": "rgb(255, 255, 255)",
+      "role": "متن روی گرادیان",
+      "source": "انتخاب توسعه‌دهنده",
+      "official": false
+    },
+    {
+      "token": "--border-strong",
+      "hex": "#56648a",
+      "rgb": "rgb(86, 100, 138)",
+      "role": "حاشیه فیلدها",
+      "source": "انتخاب توسعه‌دهنده",
+      "official": false
+    },
+    {
+      "token": "--success",
+      "hex": "#34d399",
+      "rgb": "rgb(52, 211, 153)",
+      "role": "موفق",
+      "source": "رنگ وضعیت",
+      "official": false
+    },
+    {
+      "token": "--warning",
+      "hex": "#fbbf24",
+      "rgb": "rgb(251, 191, 36)",
+      "role": "هشدار",
+      "source": "رنگ وضعیت",
+      "official": false
+    },
+    {
+      "token": "--danger",
+      "hex": "#f87171",
+      "rgb": "rgb(248, 113, 113)",
+      "role": "خطا و حذف",
+      "source": "رنگ وضعیت",
+      "official": false
+    },
+    {
+      "token": "--info",
+      "hex": "#67e8f9",
+      "rgb": "rgb(103, 232, 249)",
+      "role": "اطلاع",
+      "source": "رنگ وضعیت (فیروزه‌ای فقط همین‌جا)",
+      "official": false
+    }
+  ]
+}

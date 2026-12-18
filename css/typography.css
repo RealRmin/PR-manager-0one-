@@ -1,0 +1,24 @@
+@font-face { font-family: "ZO Inter"; src: url("../assets/fonts/inter-400.woff") format("woff"); font-weight: 400; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2026; }
+@font-face { font-family: "ZO Inter"; src: url("../assets/fonts/inter-500.woff") format("woff"); font-weight: 500; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2026; }
+@font-face { font-family: "ZO Inter"; src: url("../assets/fonts/inter-700.woff") format("woff"); font-weight: 700; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2026; }
+@font-face { font-family: "ZO Inter"; src: url("../assets/fonts/inter-800.woff") format("woff"); font-weight: 800; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF, U+2013-2014, U+2018-2026; }
+@font-face { font-family: "ZO JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "ZO JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+
+body { font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.9; color: var(--text-primary); background: var(--background-main); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4 { line-height: 1.55; font-weight: 800; overflow-wrap: anywhere; }
+h1 { font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.1rem); }
+h2 { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); }
+h3 { font-size: 1.05rem; font-weight: 700; }
+h4 { font-size: 0.9375rem; }
+p { overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: 0.3em; }
+code, kbd, .mono { font-family: var(--font-mono); }
+.ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); font-size: 0.86em; }
+.muted { color: var(--text-muted); }
+.small { font-size: 0.8125rem; }
+.gradient-text { background-image: var(--gradient-text); -webkit-background-clip: text; background-clip: text; color: transparent; filter: var(--glow-heading); }
+.eyebrow .icon { filter: var(--glow-icon); }
+.eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--brand-accent); font-size: 0.8125rem; font-weight: 700; }
+::selection { background: var(--brand-primary); color: var(--text-on-primary); }
+:focus-visible { outline: 2px solid var(--brand-accent); outline-offset: 3px; }

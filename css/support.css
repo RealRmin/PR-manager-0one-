@@ -1,0 +1,65 @@
+/* دکمه شناور و پنل «پشتیبانی و ارتباط با ما». رنگ‌ها فقط از tokens.css. */
+body { --fab-bottom: var(--space-5); }
+
+.support-fab { position: fixed; inset-block-end: max(var(--fab-bottom), env(safe-area-inset-bottom)); inset-inline-end: var(--space-5); z-index: 26; display: grid; place-items: center; width: var(--fab-size); height: var(--fab-size); padding: 0; border: 1px solid transparent; border-radius: 50%; color: var(--text-primary); background: linear-gradient(150deg, color-mix(in srgb, var(--brand-primary) 40%, var(--surface-primary)), var(--surface-primary) 72%) padding-box, var(--gradient-border) border-box; box-shadow: var(--shadow-md), var(--glow-xs); transition: transform var(--duration-base) var(--ease), box-shadow var(--duration-base) var(--ease); }
+.support-fab .icon { width: 1.6rem; height: 1.6rem; filter: var(--glow-icon); transition: transform var(--duration-base) var(--ease); }
+.support-fab:hover { transform: translateY(-3px); box-shadow: var(--shadow-md), var(--glow-md); }
+.support-fab:hover .icon { transform: scale(1.1) rotate(-6deg); }
+.support-fab:active { transform: scale(0.93); transition-duration: 0.08s; }
+.support-fab[aria-expanded="true"] { box-shadow: var(--shadow-md), var(--glow-md); }
+
+/* برچسب کنار دکمه: فقط با هاور یا تمرکز صفحه‌کلید (در لمسی نمایش داده نمی‌شود) */
+.support-fab__label { position: absolute; inset-inline-end: calc(100% + var(--space-3)); inset-block-start: 50%; translate: 0 -50%; padding: var(--space-1) var(--space-3); border-radius: 99px; border: 1px solid var(--border-default); background: var(--surface-secondary); color: var(--text-primary); font-size: 0.8125rem; font-weight: 700; white-space: nowrap; pointer-events: none; opacity: 0; scale: 0.94; transform-origin: left center; transition: opacity var(--duration-fast), scale var(--duration-base) var(--ease); }
+@media (hover: hover) { .support-fab:hover .support-fab__label { opacity: 1; scale: 1; } }
+.support-fab:focus-visible .support-fab__label { opacity: 1; scale: 1; }
+
+/* پنل: گوشه پایین، بالای دکمه شناور */
+.modal.support { --panel-bottom: calc(max(var(--fab-bottom), env(safe-area-inset-bottom)) + var(--fab-size) + var(--space-3)); width: min(100% - 1.5rem, 27rem); max-height: calc(100dvh - var(--panel-bottom) - var(--space-4)); margin: 0; inset-block: auto var(--panel-bottom); inset-inline: auto var(--space-5); overscroll-behavior: contain; border: 1px solid transparent; background: linear-gradient(var(--surface-primary), var(--surface-primary)) padding-box, var(--gradient-border-soft) border-box; transform-origin: bottom left; }
+.modal.support::backdrop { background: color-mix(in srgb, var(--background-main) 62%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+.support .modal__head { padding-block: var(--space-3); background: linear-gradient(180deg, color-mix(in srgb, var(--brand-primary) 34%, var(--surface-primary)), var(--surface-primary)); border-block-end-color: color-mix(in srgb, var(--brand-accent) 22%, transparent); }
+.support .modal__head h2 { font-size: 1rem; color: var(--brand-accent); }
+.support .modal__head .btn { border-radius: 50%; border-color: var(--border-default); }
+.support .modal__head .btn:hover { border-color: var(--brand-accent); box-shadow: var(--glow-xs); }
+.support .modal__body { gap: var(--space-5); padding-block-end: var(--space-5); }
+.support__intro p { font-size: 0.875rem; line-height: 2.05; color: var(--text-secondary); text-align: justify; hyphens: none; }
+.support__contacts { display: grid; gap: var(--space-3); }
+.support__status { min-height: 1.4rem; font-size: 0.8125rem; color: var(--success); }
+.support__status[data-tone="danger"] { color: var(--danger); }
+
+/* کارت تماس */
+.contact-list { display: grid; gap: var(--space-3); }
+.contact { display: flex; align-items: center; border: 1px solid transparent; border-radius: var(--radius-lg); background: linear-gradient(var(--surface-primary), var(--surface-primary)) padding-box, var(--gradient-border) border-box; transition: transform var(--duration-base) var(--ease), box-shadow var(--duration-base) var(--ease); }
+.contact:hover, .contact:focus-within { transform: translateY(-2px); box-shadow: var(--glow-sm); }
+.contact:active { transform: scale(0.985); transition-duration: 0.08s; }
+.contact__main { display: flex; flex: 1; align-items: center; gap: var(--space-3); min-width: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); text-decoration: none; }
+.contact__icon { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-md); color: var(--brand-accent); background: color-mix(in srgb, var(--brand-primary) 30%, var(--surface-secondary)); border: 1px solid var(--border-default); transition: background-color var(--duration-base), box-shadow var(--duration-base); }
+.contact__main:hover .contact__icon { background: color-mix(in srgb, var(--brand-primary) 48%, var(--surface-secondary)); box-shadow: var(--glow-xs); }
+.contact__main:hover .contact__icon .icon { transform: translate(-2px, -2px) scale(1.08); }
+.contact__text { display: grid; flex: 1; min-width: 0; line-height: 1.7; }
+.contact__text strong { font-weight: 800; }
+.contact__value { justify-self: start; direction: ltr; unicode-bidi: isolate; color: var(--text-muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.contact__soon { color: var(--text-muted); font-size: 0.8125rem; }
+.contact .contact__open { width: 1rem; height: 1rem; color: var(--text-muted); opacity: 0.7; }
+.contact__main:hover .contact__open { color: var(--brand-accent); opacity: 1; transform: translate(-2px, -2px); }
+.contact__copy { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; margin-inline-end: var(--space-3); padding: 0; border: 1px solid transparent; border-radius: var(--radius-md); background: none; color: var(--text-muted); transition: color var(--duration-fast), background-color var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast) var(--ease); }
+.contact__copy:hover { color: var(--brand-accent); background: var(--surface-tertiary); border-color: var(--border-default); }
+.contact__copy:active { transform: scale(0.88); }
+.contact__copy.is-done { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+.contact__copy.is-done .icon { animation: icon-pop var(--duration-slow) var(--ease); }
+.contact--empty { border: 1px dashed var(--border-strong); background: var(--surface-primary); }
+.contact--empty:hover { transform: none; box-shadow: none; }
+.contact--empty .contact__icon { color: var(--text-muted); background: var(--surface-secondary); }
+.contact--empty strong { color: var(--text-secondary); }
+
+@media (max-width: 40rem) {
+  :root { --fab-size: 3.25rem; }
+  body { --fab-bottom: var(--space-4); }
+  body:has(.bottom-nav) { --fab-bottom: 4.9rem; }
+  .support-fab { inset-inline-end: var(--space-4); }
+  .modal.support { width: auto; max-width: none; inset-inline: var(--space-3); }
+  .support .modal__body { padding: var(--space-4); }
+  .support__intro p { font-size: 0.8125rem; }
+  .contact .contact__open { display: none; }
+  .contact__value { font-size: 0.8rem; }
+  .contact__main { padding-inline: var(--space-3); }
+}

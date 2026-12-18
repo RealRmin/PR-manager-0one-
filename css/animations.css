@@ -1,0 +1,83 @@
+/*
+ * زمان‌بندی و easing همه حرکت‌ها از tokens.css می‌آید.
+ * فقط transform و opacity متحرک می‌شوند تا جابه‌جایی چیدمان (layout shift) پیش نیاید.
+ */
+
+/* آیکون‌ها: حالت پایه */
+.icon { transition: transform var(--duration-base) var(--ease), filter var(--duration-base) var(--ease); transform-origin: center; }
+
+/* دکمه و پیوند: حرکت ظریف آیکون در hover و فشار در کلیک */
+.btn:hover .icon, .menu__panel a:hover .icon, .menu__panel button:hover .icon { transform: scale(1.12); }
+.btn:active .icon { transform: scale(0.82); transition-duration: 0.08s; }
+.btn:hover .icon--plus { transform: rotate(90deg); }
+.btn:hover .icon--x { transform: rotate(90deg); }
+.btn:hover .icon--edit { transform: rotate(-14deg) translateY(-1px); }
+.btn:hover .icon--trash { transform: rotate(-10deg) scale(1.08); }
+.btn:hover .icon--send { transform: translateX(-3px); }
+.btn:hover .icon--logout, .btn:hover .icon--arrowEnd { transform: translateX(-3px); }
+.btn:hover .icon--reset, .menu__panel button:hover .icon--reset { transform: rotate(-90deg); }
+.btn:hover .icon--rocket { transform: translate(-2px, -2px) scale(1.1); }
+.btn:hover .icon--follow, .btn:hover .icon--following { transform: scale(1.18); }
+.reference:hover > .icon { transform: translate(-3px, -3px); }
+
+/* ناوبری */
+.nav a:hover .icon, .bottom-nav a:hover .icon { transform: translateY(-2px) scale(1.14); }
+.sidebar .nav a[aria-current="page"] .icon, .bottom-nav a[aria-current="page"] .icon { animation: icon-pop var(--duration-slow) var(--ease); filter: drop-shadow(0 0 6px var(--brand-accent)); }
+.nav a:hover .icon--bell, a:hover > .icon--bell, .has-unread .icon--bell { animation: bell-ring 0.9s var(--ease); }
+/* زنگ خوانده‌نشده دو بار تکان می‌خورد و می‌ایستد */
+.has-unread .icon--bell { animation-iteration-count: 2; transform-origin: 50% 2px; }
+.has-unread .count { animation: badge-pulse 1.8s ease-out 3; }
+
+/* چرخش آیکون منوی بازشو */
+.menu__trigger .icon--chevron { width: 0.95rem; height: 0.95rem; }
+.menu__trigger[aria-expanded="true"] .icon--chevron { transform: rotate(180deg); }
+.drawer-toggle[aria-expanded="true"] .icon { transform: rotate(90deg); }
+
+/* بارگذاری */
+.icon--loader { animation: spin 0.9s linear infinite; }
+.loading .brand__logo { animation: logo-breathe 1.4s ease-in-out infinite alternate; }
+
+/* ورود صفحه، مودال، منو، اعلان و پیام */
+.page-enter { animation: fade-in var(--duration-base) ease-out; }
+.modal[open] { animation: modal-in var(--duration-base) var(--ease); }
+.modal[open]::backdrop { animation: fade-in var(--duration-base) ease-out; }
+.modal.support[open] { animation-name: support-in; }
+.modal[open].is-closing { animation: modal-out var(--duration-fast) var(--ease) forwards; }
+.modal[open].is-closing::backdrop { animation: fade-out var(--duration-fast) ease-in forwards; }
+.menu__panel { animation: menu-in var(--duration-fast) var(--ease); }
+.toast { animation: menu-in var(--duration-base) var(--ease); }
+.bubble:last-of-type { animation: menu-in var(--duration-base) var(--ease); }
+.hero__visual .logo-tile { animation: float 5s ease-in-out 3 alternate; }
+
+/*
+ * نمایش هنگام اسکرول. ویژگی data-reveal فقط توسط motion.js اضافه می‌شود
+ * و پس از نمایش حذف می‌شود؛ بدون جاوااسکریپت هیچ چیز پنهان نمی‌ماند.
+ */
+/* گذار فقط در حالت is-revealed است تا هنگام پنهان‌کردن، چیزی محو نشود */
+[data-reveal] { opacity: 0; transform: translateY(1.4rem); }
+[data-reveal].is-revealed { opacity: 1; transform: none; transition: opacity var(--duration-slow) var(--ease), transform var(--duration-slow) var(--ease); transition-delay: var(--reveal-delay, 0s); }
+
+@keyframes icon-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.28); } 100% { transform: scale(1); } }
+@keyframes bell-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(16deg); } 30% { transform: rotate(-14deg); } 45% { transform: rotate(10deg); } 60% { transform: rotate(-7deg); } 75% { transform: rotate(3deg); } }
+@keyframes badge-pulse { 0% { box-shadow: 0 0 0 0 var(--brand-accent); } 100% { box-shadow: 0 0 0 0.6rem transparent; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes logo-breathe { from { opacity: 0.55; transform: scale(0.96); } to { opacity: 1; transform: scale(1.02); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes modal-out { to { opacity: 0; transform: translateY(0.75rem) scale(0.97); } }
+@keyframes support-in { from { opacity: 0; transform: translateY(1rem) scale(0.96); } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(1rem) scale(0.97); } }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-0.4rem); } }
+@keyframes float { to { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  [data-reveal] { opacity: 1; transform: none; }
+  .support-fab:hover, .support-fab:hover .icon, .support-fab:active, .contact:hover, .contact:active, .contact__main:hover .icon,
+  .card--link:hover, .reference:hover, .btn:active, .btn:hover .icon, .nav a:hover .icon, .card--link:hover .cover .icon { transform: none; }
+}
+
+@media print {
+  [data-reveal] { opacity: 1; transform: none; }
+  .support-fab, .secnav { display: none; }
+}
